@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Cog6ToothIcon, BookmarkSquareIcon } from '@heroicons/react/24/outline';
 import Select from '../../../components/Select';
+import AsyncSelectComponent from '../../../components/AsyncSelectComponent';
+
 import ElegantInput from '../../../components/ElegantInput';
 import ElegantTextarea from '../../../components/ElegantTextarea';
 
@@ -18,6 +20,17 @@ const INITIAL_FORM = {
   monto: '',
 };
 
+const opcionsTipoAccion = [
+  {
+    value: 'AGUA',
+    label: 'AGUA',
+  },
+  {
+    value: 'ALCANTARILLADO',
+    label: 'ALCANTARILLADO',
+  },
+];
+
 export default function ReciboMadreForm() {
   const [form, setForm] = useState(INITIAL_FORM);
   const [acciones, setAcciones] = useState([]);
@@ -25,28 +38,56 @@ export default function ReciboMadreForm() {
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [openModal, setOpenModal] = useState(false);
+  //
+  const [tipoAccion, setTipoAccion] = useState(null);
+  const [searchAccion, setSearchAccion] = useState('');
+  const [loadingAccion, setLoadingAccion] = useState(false);
 
   useEffect(() => {
-    const loadData = async () => {
+    if (!tipoAccion) {
+      setAcciones([]);
+      setLoadingAccion(false);
+      return;
+    }
+
+    let active = true;
+
+    setLoadingAccion(true);
+
+    const fetchAcciones = async () => {
       try {
-        setLoading(true);
-        const response = await Servs.getSelectAccion();
-        if (!response.ok) {
-          throw new Error(
-            response?.message || 'No se pudo obtener las acciones',
-          );
+        const response = await Servs.getSelectAccion({
+          tipo_servicio: tipoAccion,
+          search: searchAccion.trim(),
+        });
+
+        if (!active) return;
+
+        if (response.ok) {
+          setAcciones(response.data ?? []);
+        } else {
+          setAcciones([]);
+          toast.error(response.message || 'Error al buscar acciones');
         }
-        setAcciones(Array.isArray(response?.data) ? response.data : []);
-      } catch (e) {
-        toast.error(
-          e instanceof Error ? e.message : 'Algo salio mal intentelo mas tarde',
-        );
+      } catch (error) {
+        if (!active) return;
+
+        setAcciones([]);
+        toast.error('Error al obtener las acciones');
       } finally {
-        setLoading(false);
+        if (active) {
+          setLoadingAccion(false);
+        }
       }
     };
-    loadData();
-  }, []);
+
+    const timeout = setTimeout(fetchAcciones, 400);
+
+    return () => {
+      active = false;
+      clearTimeout(timeout);
+    };
+  }, [tipoAccion, searchAccion]);
 
   const handleChange = ({ target: { name, value } }) => {
     setForm((current) => ({ ...current, [name]: value }));
@@ -112,11 +153,21 @@ export default function ReciboMadreForm() {
 
             <div className="space-y-5">
               <Select
-                name={'accion_id'}
-                value={form?.accion_id}
+                label="Tipo de accion"
+                value={tipoAccion}
+                options={opcionsTipoAccion}
+                onChange={(e) => setTipoAccion(e.target.value)}
+              />
+              <AsyncSelectComponent
+                label="Acción"
+                name="accion_id"
+                placeholder="Buscar por nombre, CI o código..."
                 options={acciones}
+                value={form.accion_id}
                 onChange={handleChange}
-                error={errors?.accion_id}
+                onSearch={setSearchAccion}
+                isLoading={loadingAccion}
+                isDisabled={!tipoAccion}
               />
               <ElegantInput
                 label={'Concepto'}

@@ -39,9 +39,11 @@ export default function SocioSelector({
         </div>
       </div>
 
-      <div className="max-h-[560px] space-y-2 overflow-y-auto p-3">
+      <div className="max-h-140 space-y-2 overflow-y-auto p-3">
         {loading ? (
-          <div className="py-10 text-center text-sm text-slate-500">Cargando socios...</div>
+          <div className="py-10 text-center text-sm text-slate-500">
+            Cargando socios...
+          </div>
         ) : socios.length === 0 ? (
           <div className="py-10 text-center text-sm text-slate-500">
             <UserGroupIcon className="mx-auto mb-2 h-8 w-8 text-slate-300" />
@@ -67,12 +69,13 @@ export default function SocioSelector({
                     {getSocioInitials(socio.nombre_completo)}
                   </div>
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-slate-900">{socio.nombre_completo}</p>
+                    <p className="truncate text-sm font-bold text-slate-900">
+                      {socio.nombre_completo}
+                    </p>
                     <p className="mt-1 flex items-center gap-1 text-xs text-slate-500">
                       <IdentificationIcon className="h-3.5 w-3.5" />
                       CI: {socio.ci}
                     </p>
-                    <p className="mt-1 text-xs text-slate-500">{socio.acciones.length} acciones</p>
                   </div>
                 </div>
               </button>

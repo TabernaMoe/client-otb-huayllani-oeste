@@ -1,14 +1,8 @@
-import {
-  api,
-} from '../../../services/api';
+import { api } from '../../../services/api';
 
-import {
-  toServiceError,
-} from '../../../services/error';
-
+import { toServiceError } from '../../../services/error';
 
 export class MultasServices {
-
   /**
    * ==========================================================
    * LISTAR MULTAS
@@ -25,31 +19,17 @@ export class MultasServices {
    *   estado
    * }
    */
-  static async getAll(
-    params = {},
-  ) {
-
+  static async getAll(params = {}) {
     try {
-
-      const {
-        data,
-      } = await api.get(
-        '/admin/multa',
-        {
-          params,
-        },
-      );
+      const { data } = await api.get('/admin/multa', {
+        params,
+      });
 
       return data;
-
     } catch (error) {
-
-      return toServiceError(
-        error,
-      );
+      return toServiceError(error);
     }
   }
-
 
   /**
    * ==========================================================
@@ -65,29 +45,15 @@ export class MultasServices {
    *   precio
    * }
    */
-  static async create(
-    body,
-  ) {
-
+  static async create(body) {
     try {
-
-      const {
-        data,
-      } = await api.post(
-        '/admin/multa',
-        body,
-      );
+      const { data } = await api.post('/admin/multa', body);
 
       return data;
-
     } catch (error) {
-
-      return toServiceError(
-        error,
-      );
+      return toServiceError(error);
     }
   }
-
 
   /**
    * ==========================================================
@@ -96,30 +62,15 @@ export class MultasServices {
    *
    * PATCH /admin/multa/:id
    */
-  static async update(
-    id,
-    body,
-  ) {
-
+  static async update(id, body) {
     try {
-
-      const {
-        data,
-      } = await api.patch(
-        `/admin/multa/${id}`,
-        body,
-      );
+      const { data } = await api.patch(`/admin/multa/${id}`, body);
 
       return data;
-
     } catch (error) {
-
-      return toServiceError(
-        error,
-      );
+      return toServiceError(error);
     }
   }
-
 
   /**
    * ==========================================================
@@ -131,25 +82,13 @@ export class MultasServices {
    * Según la documentación,
    * no necesita body.
    */
-  static async cambiarEstado(
-    id,
-  ) {
-
+  static async cambiarEstado(id) {
     try {
-
-      const {
-        data,
-      } = await api.patch(
-        `/admin/multa/cambiar-estado/${id}`,
-      );
+      const { data } = await api.patch(`/admin/multa/cambiar-estado/${id}`);
 
       return data;
-
     } catch (error) {
-
-      return toServiceError(
-        error,
-      );
+      return toServiceError(error);
     }
   }
 }

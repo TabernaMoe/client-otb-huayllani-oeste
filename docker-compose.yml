@@ -11,7 +11,7 @@ services:
       - .:/app
       - node_modules_otb_frontend:/app/node_modules
     environment:
-      - VITE_API_URL=http://localhost:3000/api
+      - VITE_API_URL=http://localhost:4000/api
       - CHOKIDAR_USEPOLLING=true
       - WATCHPACK_POLLING=true
     command: npm run dev -- --host 0.0.0.0

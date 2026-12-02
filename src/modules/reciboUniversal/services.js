@@ -10,9 +10,18 @@ export class ReciboMadreSerivices {
       return toServiceError(e);
     }
   }
-  static async getSelectAccion() {
+
+  static async getSelectAccion({ tipo_servicio, search = '' }) {
     try {
-      const response = await api.get('/admin/recibo-universal/accion');
+      const response = await api.get(
+        '/admin/cobros-generales/cobros/select-accion',
+        {
+          params: {
+            tipo_servicio,
+            search,
+          },
+        },
+      );
       return response.data;
     } catch (e) {
       return toServiceError(e);
