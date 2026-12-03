@@ -107,6 +107,12 @@ export const AdminNav = [
         icon: WrenchIcon,
         permission: PERMS.ACCIONES,
       },
+      {
+        label: 'Cambio de nombre',
+        to: '/admin/cambio-nombre-alcantarillado',
+        icon: PencilSquareIcon,
+        permission: PERMS.ACCIONES,
+      },
     ],
   },
   {

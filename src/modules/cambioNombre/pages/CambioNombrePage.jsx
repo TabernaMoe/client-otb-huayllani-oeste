@@ -27,10 +27,9 @@ export default function CambioNombrePage() {
       toast.error(response.message);
       return;
     }
-
-    setData(response.data);
-    setTotalPages(response.totalPages);
-    setTotalItems(response.total);
+    setData(response.data.data);
+    setTotalPages(response.data.pagination.totalPages);
+    setTotalItems(response.data.pagination.total);
   };
 
   useEffect(() => {
@@ -42,7 +41,7 @@ export default function CambioNombrePage() {
       {
         accessorKey: 'accion_id',
         header: 'Acción',
-        cell: ({ row }) => `#${row.original.accion_id}`,
+        cell: ({ row }) => `#${row.original.codigo_interno}`,
       },
       {
         id: 'cambio',
@@ -50,11 +49,11 @@ export default function CambioNombrePage() {
         cell: ({ row }) => (
           <div className="flex min-w-[430px] items-center gap-3">
             <span className="max-w-[190px] truncate text-slate-600">
-              {row.original.socio_antiguo_snapshot}
+              {row.original.socio_antiguo}
             </span>
             <ArrowRightIcon className="h-4 w-4 shrink-0 text-slate-400" />
             <span className="max-w-[190px] truncate font-semibold text-slate-800">
-              {row.original.socio_nuevo_snapshot}
+              {row.original.socio_nuevo}
             </span>
           </div>
         ),
