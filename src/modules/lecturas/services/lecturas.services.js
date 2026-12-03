@@ -22,7 +22,7 @@ export class LecturasServices {
 
   static async getHistorial({ accion_id }) {
     try {
-      const { data } = await api.get(`/admin/lectura/historial/${accion_id}`);
+      const { data } = await api.get(`/admin/lectura/accion/${accion_id}`);
       return data;
     } catch (error) {
       return toServiceError(error);
@@ -58,7 +58,10 @@ export class LecturasServices {
 
   static async updateMora({ id, payload }) {
     try {
-      const { data } = await api.patch(`/admin/lectura/modificar-mora/${id}`, payload);
+      const { data } = await api.patch(
+        `/admin/lectura/modificar-mora/${id}`,
+        payload,
+      );
       return data;
     } catch (error) {
       return toServiceError(error);
@@ -67,7 +70,10 @@ export class LecturasServices {
 
   static async updateM3({ id, payload }) {
     try {
-      const { data } = await api.patch(`/admin/lectura/modificar-m3/${id}`, payload);
+      const { data } = await api.patch(
+        `/admin/lectura/modificar-m3/${id}`,
+        payload,
+      );
       return data;
     } catch (error) {
       return toServiceError(error);
@@ -76,7 +82,10 @@ export class LecturasServices {
 
   static async cambioMedidor(accionId, payload) {
     try {
-      const { data } = await api.patch(`/admin/lectura/cambio/${accionId}`, payload);
+      const { data } = await api.patch(
+        `/admin/lectura/cambio/${accionId}`,
+        payload,
+      );
       return data;
     } catch (error) {
       return toServiceError(error);
@@ -85,7 +94,10 @@ export class LecturasServices {
 
   static async UpdateOnlyLectura({ id, payload }) {
     try {
-      const { data } = await api.patch(`/admin/lectura/update-only-lectura/${id}`, payload);
+      const { data } = await api.patch(
+        `/admin/lectura/update-only-lectura/${id}`,
+        payload,
+      );
       return data;
     } catch (error) {
       return toServiceError(error);
