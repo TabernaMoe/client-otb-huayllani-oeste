@@ -2,8 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { PlusCircleIcon, TagIcon } from '@heroicons/react/24/outline';
 import ElegantInput from '../../../components/ElegantInput';
 import ElegantTextarea from '../../../components/ElegantTextarea';
-import { EgresosServices } from '../services/egresos.services';
-import { validateCategoriaEgreso } from '../schema/egresos.schema';
+import { EgresosServices } from '../services';
+import { validateCategoriaEgreso } from '../schema';
 
 const initialForm = {
   nombre_gasto: '',
@@ -49,13 +49,19 @@ export default function CategoriasEgresoView() {
     setSaving(false);
 
     if (!response?.ok) {
-      setMessage({ type: 'error', text: response?.message || 'No se pudo crear la categoría' });
+      setMessage({
+        type: 'error',
+        text: response?.message || 'No se pudo crear la categoría',
+      });
       return;
     }
 
     setForm(initialForm);
     setErrors({});
-    setMessage({ type: 'success', text: response.message || 'Categoría creada correctamente' });
+    setMessage({
+      type: 'success',
+      text: response.message || 'Categoría creada correctamente',
+    });
     await cargarCategorias();
   };
 
@@ -67,7 +73,9 @@ export default function CategoriasEgresoView() {
             <PlusCircleIcon className="h-6 w-6" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-slate-900">Nuevo tipo de egreso</h2>
+            <h2 className="text-lg font-bold text-slate-900">
+              Nuevo tipo de egreso
+            </h2>
             <p className="mt-1 text-sm text-slate-500">
               Crea categorías para ordenar y clasificar los gastos de la OTB.
             </p>
@@ -123,7 +131,9 @@ export default function CategoriasEgresoView() {
 
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         <div className="border-b border-slate-200 px-6 py-5">
-          <h2 className="font-bold text-slate-900">Tipos de egreso registrados</h2>
+          <h2 className="font-bold text-slate-900">
+            Tipos de egreso registrados
+          </h2>
           <p className="mt-1 text-sm text-slate-500">
             Estas categorías estarán disponibles al registrar un nuevo egreso.
           </p>
@@ -133,24 +143,42 @@ export default function CategoriasEgresoView() {
           <table className="min-w-full divide-y divide-slate-200 text-sm">
             <thead className="bg-slate-50">
               <tr>
-                <th className="px-6 py-3 text-left font-semibold text-slate-600">Categoría</th>
-                <th className="px-6 py-3 text-left font-semibold text-slate-600">Descripción</th>
+                <th className="px-6 py-3 text-left font-semibold text-slate-600">
+                  Categoría
+                </th>
+                <th className="px-6 py-3 text-left font-semibold text-slate-600">
+                  Descripción
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {loading ? (
                 <tr>
-                  <td colSpan="2" className="px-6 py-8 text-center text-slate-500">Cargando...</td>
+                  <td
+                    colSpan="2"
+                    className="px-6 py-8 text-center text-slate-500"
+                  >
+                    Cargando...
+                  </td>
                 </tr>
               ) : categorias.length === 0 ? (
                 <tr>
-                  <td colSpan="2" className="px-6 py-8 text-center text-slate-500">No hay tipos de egreso registrados</td>
+                  <td
+                    colSpan="2"
+                    className="px-6 py-8 text-center text-slate-500"
+                  >
+                    No hay tipos de egreso registrados
+                  </td>
                 </tr>
               ) : (
                 categorias.map((categoria) => (
                   <tr key={categoria.id} className="hover:bg-slate-50">
-                    <td className="px-6 py-4 font-semibold text-slate-800">{categoria.nombre_gasto}</td>
-                    <td className="px-6 py-4 text-slate-600">{categoria.descripcion}</td>
+                    <td className="px-6 py-4 font-semibold text-slate-800">
+                      {categoria.nombre_gasto}
+                    </td>
+                    <td className="px-6 py-4 text-slate-600">
+                      {categoria.descripcion}
+                    </td>
                   </tr>
                 ))
               )}

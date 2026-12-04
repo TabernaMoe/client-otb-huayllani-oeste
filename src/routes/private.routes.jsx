@@ -11,6 +11,8 @@ import AdminLayout from '../layouts/AdminLayout';
 import SocioLayout from '../layouts/SocioLayout';
 import CambioNombreAlcantarilladoPage from '../modules/cambioNombreAlcantarillado/pages/CambioNombrePage';
 
+import EgresosTab from '../modules/egresos/pages/EgresosTab';
+
 // Admin pages (lazy)
 const AdminDashboardPage = lazy(
   () => import('../modules/Admin/pages/AdminDashboardPage'),
@@ -70,7 +72,7 @@ const MultasPage = lazy(() => import('../modules/multas/pages/MultasPage'));
 const AdelantoPagosPage = lazy(
   () => import('../modules/adelantoPagos/pages/AdelantoPagosPage'),
 );
-const EgresosPage = lazy(() => import('../modules/egresos/pages/EgresosPage'));
+
 const ReciboUniversaPage = lazy(
   () => import('../modules/reciboUniversal/page/ReciboUniversaPage'),
 );
@@ -202,7 +204,7 @@ export const privateRoutes = (
         </Route>
 
         <Route element={guard(PERMS.EGRESOS)}>
-          <Route path="egresos" element={load(EgresosPage)} />
+          <Route path="egresos" element={<EgresosTab />} />
         </Route>
 
         <Route element={guard(PERMS.REPORTES)}>

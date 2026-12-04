@@ -7,6 +7,7 @@ export const MODALS = {
   DELETE: 'DELETE',
   VIEW: 'VIEW',
   CONFIRM: 'CONFIRM',
+  STATUS: 'STATUS',
 };
 
 export function useModalManager() {

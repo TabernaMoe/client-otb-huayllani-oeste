@@ -8,7 +8,7 @@ export default function TabsComponent({
     <div
       role="tablist"
       className={`
-        inline-flex w-fit flex-wrap items-center gap-2
+        flex w-full items-center gap-2
         rounded-2xl border border-slate-200
         bg-white p-2 shadow-sm
         ${className}
@@ -27,8 +27,9 @@ export default function TabsComponent({
             disabled={tab.disabled}
             onClick={() => onChange?.(tab.value)}
             className={`
-              inline-flex items-center justify-center gap-2.5
-              rounded-xl px-5 py-3
+              inline-flex flex-1 items-center
+              justify-center gap-2
+              rounded-xl px-3 py-3
               text-sm font-semibold whitespace-nowrap
               transition-all duration-200
               focus-visible:outline-none

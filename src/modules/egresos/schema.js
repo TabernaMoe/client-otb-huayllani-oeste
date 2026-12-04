@@ -22,6 +22,8 @@ export const egresoSchema = z.object({
   observaciones: requiredText('Las observaciones'),
 });
 
+export const egresoUpdate = egresoSchema.partial();
+
 function validate(schema, form) {
   const result = schema.safeParse(form);
 
